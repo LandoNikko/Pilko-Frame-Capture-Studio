@@ -20,8 +20,6 @@ Try it here: https://pilko.studio
 
 Local/Offline: Download `index.html`
 
-<video src="https://github.com/user-attachments/assets/2eb13ce0-5c57-4d8f-aaad-a23820f57534" controls width="600"></video>
-
 ## ![Features Shield][features-shield]
 
 - Example video for first testing.
@@ -31,7 +29,8 @@ Local/Offline: Download `index.html`
   - `Manual` - Navigate video player to capture and save specific frames.
   - `Interval` - Extract screenshots by incremental time, frame or fixed count.
   - `Automatic` - Detect and capture frames by changes in content.
-    - `Histogram Diff` and `Pixel Diff` - Aims to capture one frame per scene.
+    - `Histogram Diff` - Compares color and brightness distributions to detect scene and lighting cuts, ignoring camera pans and motion.
+    - `Pixel Diff` - Compares frame pixels directly against the last capture to detect spatial, layout, slide and visual changes within the same color palette.
     - `Transcription` - Captures a frame per timestamp segment (SRT or VTT).
   - `Grid` - Generates a grid of screenshots to a single image.
 - Capture configuration
@@ -47,10 +46,10 @@ Local/Offline: Download `index.html`
 - Customize output filenames.
 - Fine-tune controls
   - Adjust every capture by second or frame
-  - Remove unwanted frames
-  - Ddownload individually or as ZIP
+  - Lightbox viewer with hotkeys
+  - Download individually or as ZIP
 
-![Pilko_Panel](https://i.imgur.com/n5oZIt9.jpeg)
+![Pilko_Panel](https://i.imgur.com/q7JbWH5.jpeg)
 
 [features-shield]: https://img.shields.io/badge/Features-00c6ff?style=for-the-badge&color=121727
 
@@ -58,7 +57,7 @@ Local/Offline: Download `index.html`
 
 - No cloud processing or installations.
 - Frames are stored temporarily in your browser.
-- `Save My Settings` stores preferences in your browser's localStorage.
+- `Remember Settings` stores preferences in browser's localStorage.
 - Built into a single `.html` using native HTML, CSS and JavaScript.
   - Why? For trust and accessibility. Easy to deploy locally, no installations required.
   - Icons and fonts won't work if you run the tool with no internet.
@@ -82,8 +81,6 @@ Local/Offline: Download `index.html`
 
 The tool finds timestamps (or you pick them). Your browser's built-in capabilities (`<video>`, `<canvas>`) capture the frame at that time, optionally applying crop area or black-bar removal, encode it to the selected image format, and provide the image data for display/download.
 
-PySceneDetect exists for better scene detection, but requires Python and setup for local deployment. Pilko Studio's solution is Histogram and Pixel Difference algorithms in Automatic, which get the same job done, are lightweight (basic JS) and work inside a single .html -file. The project's goal is accessibility in deployment for the average users.
-
 The tool doesn't do video extraction from links, such as Youtube, TikTok, Instagram, etc.<br>
 I recommend using [Media Download](https://github.com/mhogomchungu/media-downloader) or [Hitomi Downloader](https://github.com/KurtBestor/Hitomi-Downloader)
 
@@ -94,9 +91,6 @@ I recommend using [Media Download](https://github.com/mhogomchungu/media-downloa
 Example clip: [Sprite Fright](https://studio.blender.org/projects/sprite-fright/) - Blender Foundation, [CC BY 1.0](https://creativecommons.org/licenses/by/1.0/).
 
 [credits-shield]: https://img.shields.io/badge/Credits-00c6ff?style=for-the-badge&color=121727
-
-[demo-shield]: https://img.shields.io/badge/Try_it-00c6ff?style=for-the-badge&color=080c19
-[demo-url]: https://pilko.studio
 
 ## ![Feedback Shield][feedback-shield]
 
